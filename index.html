@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#F2E9DA">
+<title>منيو سمراء</title>
+<link rel="icon" href="logo-brown.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F2E9DA;--ink:#4A2412;--soft:#7d5f4e}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+header{text-align:center;padding:42px 20px 26px}
+header img{width:min(46vw,190px);height:auto}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;gap:22px;overflow-x:auto;padding:12px 22px 0;border-bottom:1px solid rgba(74,36,18,.25);scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav a{flex:none;text-decoration:none;color:var(--soft);font-size:16px;padding-bottom:10px;border-bottom:2px solid transparent;white-space:nowrap}
+nav a.on{color:var(--ink);font-weight:700;border-color:var(--ink)}
+main{max-width:640px;margin:0 auto;padding:0 22px 30px}
+section{padding-top:40px;scroll-margin-top:56px}
+.ttl{padding-bottom:18px;border-bottom:1px solid var(--ink);margin-bottom:8px}
+.ttl img{display:block;max-width:80%;height:auto}
+.item{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:18px 0}
+.txt{flex:1;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.txt img{display:block;max-width:100%;height:auto}
+.new{font-size:13px;font-weight:700;color:var(--bg);background:var(--ink);border-radius:999px;padding:1px 10px}
+.pic{width:40%;max-width:240px;flex:none}
+.pic img{width:100%;height:auto;display:block}
+.pic img.full{border-radius:14px}
+footer{text-align:center;color:var(--soft);font-size:13px;padding:30px 20px 46px;border-top:1px solid rgba(74,36,18,.25);max-width:640px;margin:0 auto}
+footer img{width:90px;display:block;margin:0 auto 10px;opacity:.9}
+</style>
+</head>
+<body>
+<header><img src="logo-brown.png" alt="سمراء"></header>
+<nav id="nav"></nav>
+<main id="menu"></main>
+<footer><img src="logo-brown.png" alt="">الطلب والدفع عند الكاشير</footer>
+<script>
+const MENU = [{"id": "hot", "title": "المشروبات الحارة", "items": [{"img": "img/hot-1.jpg", "name": "V60 محصول فاخر", "price": "22", "note": "", "tx": "tx/p06_1.png", "tw": 193}, {"img": "img/hot-2.jpg", "name": "إسبريسو دبل", "price": "10", "note": "", "tx": "tx/p06_2.png", "tw": 138}, {"img": "img/hot-3.jpg", "name": "أمريكانو", "price": "13", "note": "", "tx": "tx/p06_3.png", "tw": 76}, {"img": "img/hot-4.jpg", "name": "قهوة اليوم", "price": "10 - 12", "note": "إعادة تعبئة 6 ر.س", "tx": "tx/p06_4.png", "tw": 107}, {"img": "img/hot-5.jpg", "name": "فلات وايت", "price": "15", "note": "", "tx": "tx/p06_5.png", "tw": 117}, {"img": "img/hot-6.jpg", "name": "لاتيه", "price": "16", "note": "", "tx": "tx/p04_1.png", "tw": 40}, {"img": "img/hot-7.jpg", "name": "سبانش لاتيه", "price": "17", "note": "", "tx": "tx/p04_2.png", "tw": 129}, {"img": "img/hot-8.jpg", "name": "كابتشينو", "price": "15", "note": "", "tx": "tx/p04_3.png", "tw": 83}, {"img": "img/hot-9.jpg", "name": "كورتادو", "price": "14", "note": "", "tx": "tx/p04_4.png", "tw": 71}], "t": "tx/title06.png", "tw": 151}, {"id": "cold", "title": "المشروبات الباردة", "items": [{"img": "img/cold-1.jpg", "name": "V60 محصول فاخر", "price": "22", "note": "", "tx": "tx/p01_1.png", "tw": 199}, {"img": "img/cold-2.jpg", "name": "الفريدو", "price": "14", "note": "", "tx": "tx/p01_2.png", "tw": 64}, {"img": "img/cold-3.jpg", "name": "قهوة اليوم", "price": "10 - 12", "note": "", "tx": "tx/p01_3.png", "tw": 87}, {"img": "img/cold-4.jpg", "name": "ماتشا لاتيه", "price": "18", "note": "", "tx": "tx/p01_4.png", "tw": 97}, {"img": "img/cold-5.jpg", "name": "لاتيه", "price": "16", "note": "", "tx": "tx/p03_1.png", "tw": 42}, {"img": "img/cold-6.jpg", "name": "سبانش لاتيه", "price": "17", "note": "", "tx": "tx/p03_2.png", "tw": 135}, {"img": "img/cold-7.jpg", "name": "كركدية", "price": "16", "note": "", "tx": "tx/p03_3.png", "tw": 78}, {"img": "img/cold-8.jpg", "name": "عصير برتقال", "price": "13", "note": "", "tx": "tx/p03_4.png", "tw": 134}], "t": "tx/title01.png", "tw": 151}, {"id": "other", "title": "المشروبات الأخرى", "items": [{"img": "img/other-1.jpg", "name": "كوب قهوة سعودية", "price": "10", "note": "", "tx": "tx/p07_1.png", "tw": 193}, {"img": "img/other-2.jpg", "name": "كوب شاي", "price": "7", "note": "", "tx": "tx/p07_2.png", "tw": 117}], "t": "tx/title07.png", "tw": 151}, {"id": "breakfast", "title": "الإفطار", "items": [{"img": "img/breakfast-1.jpg", "name": "فرنش توست", "price": "29", "note": "", "tx": "tx/p09_1.png", "tw": 184}, {"img": "img/breakfast-2.jpg", "name": "تونا ساندويتش", "price": "18", "note": "402 cal", "tx": "tx/p09_2.png", "tw": 158}, {"img": "img/breakfast-3.jpg", "name": "دجاج ساندويتش", "price": "14", "note": "367 cal", "tx": "tx/p09_3.png", "tw": 181}, {"img": "img/breakfast-4.jpg", "name": "حلومي ساندويتش", "price": "23", "note": "551 cal", "tx": "tx/p09_4.png", "tw": 220}], "t": "tx/title09.png", "tw": 80}, {"id": "desserts", "title": "الحلويات", "items": [{"img": "img/desserts-1.jpg", "name": "بابكا سمراء", "price": "23", "note": "جديد", "full": true, "tx": "tx/babka.png", "tw": 93}, {"img": "img/desserts-2.jpg", "name": "كرنشي وولنت تشوكلت", "price": "26", "note": "", "tx": "tx/p02_1.png", "tw": 217}, {"img": "img/desserts-3.jpg", "name": "كيكة التمر", "price": "32", "note": "", "tx": "tx/p02_2.png", "tw": 102}, {"img": "img/desserts-4.jpg", "name": "ماتيلدا شوكولاتة", "price": "25", "note": "", "tx": "tx/p02_3.png", "tw": 163}, {"img": "img/desserts-5.jpg", "name": "ماتيلدا آيس كريم", "price": "30", "note": "", "tx": "tx/p02_4.png", "tw": 192}, {"img": "img/desserts-6.jpg", "name": "كيكة الشوكولاتة", "price": "27", "note": "", "tx": "tx/p08_1.png", "tw": 178}, {"img": "img/desserts-7.jpg", "name": "ماما كيك", "price": "23", "note": "", "tx": "tx/p08_2.png", "tw": 98}, {"img": "img/desserts-8.jpg", "name": "تيراميسو", "price": "29", "note": "", "tx": "tx/p08_3.png", "tw": 84}, {"img": "img/desserts-9.jpg", "name": "ماكرون كيك", "price": "21", "note": "", "tx": "tx/p08_4.png", "tw": 170}, {"img": "img/desserts-10.jpg", "name": "آيس كريم سمراء", "price": "23", "note": "", "tx": "tx/p08_5.png", "tw": 190}, {"img": "img/desserts-11.jpg", "name": "كيكة الشوكولاتة بالكراميل", "price": "24", "note": "", "tx": "tx/p11_1.png", "tw": 275}, {"img": "img/desserts-12.jpg", "name": "كيكة الريد فلفت", "price": "25", "note": "", "tx": "tx/p11_2.png", "tw": 169}, {"img": "img/desserts-13.jpg", "name": "كيكة التوت بالشوكولاتة", "price": "24", "note": "", "tx": "tx/p11_3.png", "tw": 237}, {"img": "img/desserts-14.jpg", "name": "كيكة البيكان", "price": "23", "note": "", "tx": "tx/p11_4.png", "tw": 147}, {"img": "img/desserts-15.jpg", "name": "تارت البندق", "price": "19", "note": "", "tx": "tx/p11_5.png", "tw": 142}], "t": "tx/title02.png", "tw": 121}, {"id": "gather", "title": "الجمعات", "items": [{"img": "img/gather-1.jpg", "name": "برالين بوكس", "price": "109", "note": "", "tx": "tx/p05_1.png", "tw": 169}, {"img": "img/gather-2.jpg", "name": "صندوق القهوة", "price": "35", "note": "4 أشخاص", "tx": "tx/p05_2.png", "tw": 166}, {"img": "img/gather-3.jpg", "name": "آيس كريم سمراء", "price": "127", "note": "", "tx": "tx/p05_3.png", "tw": 200}, {"img": "img/gather-4.jpg", "name": "كيكة الماتيلدا", "price": "230", "note": "", "tx": "tx/p10_1.png", "tw": 144}, {"img": "img/gather-5.jpg", "name": "كيكة الشوكولاتة بالكراميل", "price": "149", "note": "", "tx": "tx/p10_2.png", "tw": 274}, {"img": "img/gather-6.jpg", "name": "كيكة البيكان", "price": "149", "note": "", "tx": "tx/p10_3.png", "tw": 158}, {"img": "img/gather-7.jpg", "name": "كيكة الريد فلفت", "price": "145", "note": "", "tx": "tx/p10_4.png", "tw": 182}, {"img": "img/gather-8.jpg", "name": "كيكة التوت بالشوكولاتة", "price": "165", "note": "", "tx": "tx/p10_5.png", "tw": 269}, {"img": "img/gather-9.jpg", "name": "تارت البندق", "price": "96", "note": "", "tx": "tx/p10_6.png", "tw": 124}], "t": "tx/title05.png", "tw": 125}];
+const nav=document.getElementById('nav'), main=document.getElementById('menu');
+MENU.forEach(s=>{
+  nav.insertAdjacentHTML('beforeend',`<a href="#${s.id}" data-id="${s.id}">${s.title}</a>`);
+  main.insertAdjacentHTML('beforeend',`<section id="${s.id}"><div class="ttl"><img src="${s.t}" alt="${s.title}" style="width:${s.tw}px"></div>${s.items.map(i=>`
+    <div class="item"><div class="txt">${i.note==='جديد'?'<span class="new">جديد</span>':''}<img src="${i.tx}" alt="${i.name} ${i.price} ريال" style="width:${i.tw}px"></div>
+    <div class="pic"><img loading="lazy" src="${i.img}" alt="${i.name}" ${i.full?'class="full"':''}></div></div>`).join('')}</section>`);
+});
+const links=[...nav.querySelectorAll('a')];links[0].classList.add('on');
+const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.classList.toggle('on',l.dataset.id===e.target.id));const a=nav.querySelector('.on');a&&nav.scrollTo({left:a.offsetLeft-nav.clientWidth/2+a.clientWidth/2,behavior:'smooth'});}}),{rootMargin:'-30% 0px -65% 0px'});
+document.querySelectorAll('section').forEach(s=>obs.observe(s));
+</script>
+</body>
+</html>
