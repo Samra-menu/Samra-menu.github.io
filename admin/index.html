@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#4A2412">
+<title>لوحة تحكم منيو سمراء</title>
+<link rel="icon" href="../logo-brown.png">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F2E9DA;--card:#FBF6EE;--ink:#4A2412;--soft:#7d5f4e;--line:rgba(74,36,18,.15);--red:#a3322a;--green:#2f7a45}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "IBM Plex Sans Arabic",system-ui,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+.btn{background:var(--ink);color:var(--bg);border-radius:12px;padding:11px 18px;font-weight:700;min-height:44px}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.red{background:var(--red)}
+input,select,textarea{width:100%;background:#fff;border:1px solid var(--line);border-radius:12px;padding:11px 12px;font-size:16px;min-height:44px}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
+label{display:block;font-size:14px;color:var(--soft);margin:12px 0 4px}
+/* login */
+#login{min-height:100vh;display:grid;place-items:center;padding:24px}
+#login .box{width:100%;max-width:340px;text-align:center}
+#login img{width:150px;margin-bottom:10px}
+#login h1{font-size:20px;margin-bottom:18px}
+#pin{text-align:center;font-size:26px;letter-spacing:10px}
+#err{color:var(--red);min-height:24px;margin-top:8px;font-size:14px}
+/* app */
+#app{display:none;max-width:720px;margin:0 auto;padding:0 14px 120px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 0}
+.top img{height:34px}
+.top .links{display:flex;gap:8px}
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;gap:8px;overflow-x:auto;padding:8px 0 10px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px;white-space:nowrap;min-height:40px}
+.tabs button.on{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700}
+.row{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:16px;padding:10px;margin-bottom:8px;border:1px solid transparent}
+.row.off{opacity:.5}
+.row .th{width:58px;height:58px;flex:none;border-radius:10px;background:var(--bg);display:grid;place-items:center;overflow:hidden}
+.row .th img{width:100%;height:100%;object-fit:contain}
+.row .mid{flex:1}
+.row .nm{font-weight:700;line-height:1.35}
+.row .meta{font-size:13px;color:var(--soft);display:flex;gap:8px;flex-wrap:wrap;margin-top:2px}
+.tag{background:var(--ink);color:var(--bg);border-radius:999px;padding:0 8px;font-size:12px}
+.tag.h{background:#9b8a7e}
+.pricebox{width:78px;flex:none;text-align:center;font-weight:700;padding:8px 4px}
+.mv{display:flex;flex-direction:column;flex:none}
+.mv button{width:34px;height:28px;font-size:16px;color:var(--soft)}
+.add{width:100%;border:2px dashed var(--line);border-radius:16px;padding:14px;color:var(--soft);font-weight:700;margin-top:6px}
+.empty{color:var(--soft);text-align:center;padding:30px 0}
+/* sheet */
+.ov{position:fixed;inset:0;background:rgba(42,27,20,.45);display:none;align-items:flex-end;justify-content:center;z-index:20}
+.ov.show{display:flex}
+.sheet{background:var(--bg);width:100%;max-width:560px;border-radius:22px 22px 0 0;padding:18px 16px 26px;max-height:92vh;overflow:auto}
+.sheet h2{font-size:19px;margin-bottom:4px}
+.photo{display:flex;align-items:center;gap:12px;margin-top:6px}
+.photo .th{width:84px;height:84px;border-radius:12px;background:#fff;display:grid;place-items:center;overflow:hidden;flex:none;border:1px solid var(--line)}
+.photo .th img{width:100%;height:100%;object-fit:contain}
+.sw{display:flex;align-items:center;justify-content:space-between;background:var(--card);border-radius:12px;padding:10px 12px;margin-top:10px}
+.sw input{width:22px;height:22px;min-height:0}
+.acts{display:flex;gap:8px;margin-top:18px}
+.acts .btn{flex:1}
+.hint{font-size:13px;color:var(--soft);margin-top:4px}
+#toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:14px;opacity:0;transition:.25s;pointer-events:none;z-index:30}
+#toast.show{opacity:1}
+.foot{margin-top:28px;padding-top:16px;border-top:1px solid var(--line)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<div id="login"><div class="box">
+  <img src="../logo-brown.png" alt="سمراء">
+  <h1>لوحة تحكم المنيو</h1>
+  <form id="lf"><input id="pin" type="password" inputmode="numeric" autocomplete="current-password" placeholder="••••" aria-label="الرقم السري">
+  <button class="btn" style="width:100%;margin-top:12px">دخول</button></form>
+  <div id="err"></div>
+</div></div>
+
+<div id="app">
+  <div class="top">
+    <img src="../logo-brown.png" alt="سمراء">
+    <div class="links"><a class="btn ghost" href="../" target="_blank" rel="noopener">شوف المنيو</a><button class="btn ghost" id="out">خروج</button></div>
+  </div>
+  <div class="tabs" id="tabs"></div>
+  <div id="list"></div>
+  <div class="foot">
+    <label for="np">تغيير الرقم السري</label>
+    <div style="display:flex;gap:8px"><input id="np" type="password" inputmode="numeric" placeholder="الرقم الجديد (4 أرقام أو أكثر)"><button class="btn" id="cp" style="flex:none">حفظ</button></div>
+  </div>
+</div>
+
+<div class="ov" id="ov"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="st">
+  <h2 id="st">تعديل منتج</h2>
+  <form id="ef">
+    <label for="f_name">اسم المنتج</label><input id="f_name" required>
+    <p class="hint" id="h_name"></p>
+    <label for="f_price">السعر (ريال)</label><input id="f_price" inputmode="decimal" placeholder="مثال: 18 أو 10 - 12">
+    <label for="f_note">ملاحظة تحت السعر (اختياري)</label><input id="f_note" placeholder="مثال: 402 cal أو 4 أشخاص">
+    <label for="f_sec">القسم</label><select id="f_sec"></select>
+    <label>الصورة</label>
+    <div class="photo"><div class="th" id="f_th"></div><div><label class="btn ghost" style="display:inline-block;margin:0;color:var(--ink)">اختر صورة<input id="f_file" type="file" accept="image/*" hidden></label><p class="hint">يفضّل صورة على خلفية فاتحة</p></div></div>
+    <div class="sw"><span>علامة "جديد"</span><input type="checkbox" id="f_new"></div>
+    <div class="sw"><span>مخفي من المنيو (خلصان مؤقتًا)</span><input type="checkbox" id="f_hid"></div>
+    <div class="acts"><button class="btn" id="sv" type="submit">حفظ</button><button class="btn ghost" type="button" id="cx">إلغاء</button></div>
+    <button class="btn red" type="button" id="del" style="width:100%;margin-top:10px">حذف المنتج</button>
+  </form>
+</div></div>
+<div id="toast" role="status"></div>
+
+<script>
+{
+const SB='https://ddkhtmquslpwsobwfzai.supabase.co',KEY='sb_publishable_QIrYEGPhQVh0cTgyMMgYEw__AF74Apk';
+const H={apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const src=p=>!p?'':(/^https?:/.test(p)?p:'../'+p);
+let PIN='',secs=[],items=[],cur=null,edit=null,newImg=null;
+const store={get(){try{return sessionStorage.getItem('mp')||''}catch(e){return''}},set(v){try{v?sessionStorage.setItem('mp',v):sessionStorage.removeItem('mp')}catch(e){}}};
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),2200);}
+async function rpc(fn,args){
+  const r=await fetch(SB+'/rest/v1/rpc/'+fn,{method:'POST',headers:H,body:JSON.stringify(args)});
+  if(!r.ok){const t=await r.text();throw new Error(t.includes('bad pin')?'الرقم السري غلط':'صار خطأ، جرّب مرة ثانية');}
+  const t=await r.text();return t?JSON.parse(t):null;
+}
+async function load(){
+  const [s,i]=await Promise.all([
+    fetch(SB+'/rest/v1/menu_sections?select=*&order=sort',{headers:H}).then(r=>r.json()),
+    fetch(SB+'/rest/v1/menu_items?select=*&order=sort',{headers:H}).then(r=>r.json())]);
+  secs=s;items=i;if(!cur||!secs.find(x=>x.id===cur))cur=secs[0]&&secs[0].id;render();
+}
+function render(){
+  $('tabs').innerHTML=secs.map(s=>`<button data-s="${esc(s.id)}" class="${s.id===cur?'on':''}">${esc(s.title)} <small>(${items.filter(i=>i.section_id===s.id).length})</small></button>`).join('');
+  const list=items.filter(i=>i.section_id===cur);
+  $('list').innerHTML=(list.length?list.map((i,n)=>`
+    <div class="row ${i.hidden?'off':''}" data-id="${i.id}">
+      <div class="mv"><button data-up="${i.id}" aria-label="فوق" ${n?'':'disabled'}>▲</button><button data-dn="${i.id}" aria-label="تحت" ${n<list.length-1?'':'disabled'}>▼</button></div>
+      <div class="th">${i.img?`<img src="${esc(src(i.img))}" alt="">`:''}</div>
+      <button class="mid" data-ed="${i.id}" style="text-align:right"><div class="nm">${esc(i.name)}</div>
+        <div class="meta">${i.is_new?'<span class="tag">جديد</span>':''}${i.hidden?'<span class="tag h">مخفي</span>':''}${i.note?esc(i.note):''}<span>تعديل ←</span></div></button>
+      <input class="pricebox" data-pr="${i.id}" value="${esc(i.price)}" inputmode="decimal" aria-label="سعر ${esc(i.name)}">
+    </div>`).join(''):'<div class="empty">ما فيه منتجات في هذا القسم</div>')+
+    `<button class="add" id="addb">+ إضافة منتج في ${esc((secs.find(s=>s.id===cur)||{}).title||'')}</button>`;
+}
+// login
+async function tryLogin(p){
+  $('err').textContent='';
+  try{const ok=await rpc('menu_admin_login',{p_pin:p});
+    if(!ok){$('err').textContent='الرقم السري غلط';store.set('');return;}
+    PIN=p;store.set(p);$('login').style.display='none';$('app').style.display='block';await load();
+  }catch(e){$('err').textContent='تعذر الاتصال، تأكد من النت';}
+}
+$('lf').addEventListener('submit',e=>{e.preventDefault();tryLogin($('pin').value.trim());});
+$('out').addEventListener('click',()=>{store.set('');location.reload();});
+const saved=store.get();if(saved)tryLogin(saved);
+// tabs
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b){cur=b.dataset.s;render();}});
+// list actions
+$('list').addEventListener('click',async e=>{
+  const up=e.target.closest('[data-up]'),dn=e.target.closest('[data-dn]'),ed=e.target.closest('[data-ed]');
+  if(e.target.id==='addb')return openEdit(null);
+  if(ed)return openEdit(items.find(i=>i.id===ed.dataset.ed));
+  if(up||dn){
+    const id=(up||dn).dataset[up?'up':'dn'];const list=items.filter(i=>i.section_id===cur);const k=list.findIndex(i=>i.id===id);const j=k+(up?-1:1);
+    if(j<0||j>=list.length)return;[list[k],list[j]]=[list[j],list[k]];
+    list.forEach((i,n)=>i.sort=n);items.sort((a,b)=>a.section_id===b.section_id?a.sort-b.sort:0);render();
+    try{await rpc('menu_reorder',{p_pin:PIN,p_section:cur,p_ids:list.map(i=>i.id)});toast('تم الترتيب ✓');}catch(err){toast(err.message);load();}
+  }
+});
+// inline price
+$('list').addEventListener('change',async e=>{
+  const p=e.target.closest('[data-pr]');if(!p)return;const it=items.find(i=>i.id===p.dataset.pr);const v=p.value.trim();
+  if(v===it.price)return;
+  if(!/^[0-9]+( ?- ?[0-9]+)?$/.test(v)){toast('اكتب السعر أرقام بس، مثل 18 أو 10 - 12');p.value=it.price;return;}
+  try{await rpc('menu_save_item',{p_pin:PIN,p_item:{id:it.id,price:v.replace(/ ?- ?/,' - ')}});it.price=v.replace(/ ?- ?/,' - ');toast('تم حفظ السعر ✓');}catch(err){toast(err.message);p.value=it.price;}
+});
+// edit sheet
+function openEdit(it){
+  edit=it;newImg=null;
+  $('st').textContent=it?'تعديل منتج':'منتج جديد';
+  $('f_name').value=it?it.name:'';$('f_price').value=it?it.price:'';$('f_note').value=it?it.note:'';
+  $('f_sec').innerHTML=secs.map(s=>`<option value="${esc(s.id)}">${esc(s.title)}</option>`).join('');$('f_sec').value=it?it.section_id:cur;
+  $('f_th').innerHTML=it&&it.img?`<img src="${esc(src(it.img))}" alt="">`:'';
+  $('f_new').checked=it?it.is_new:true;$('f_hid').checked=it?it.hidden:false;
+  $('h_name').textContent=it&&it.name_img?'لو غيرت الاسم، بيطلع بخط عادي بدل خط المنيو الأصلي':'';
+  $('del').style.display=it?'block':'none';$('ov').classList.add('show');
+}
+function closeEdit(){$('ov').classList.remove('show');}
+$('cx').addEventListener('click',closeEdit);
+$('ov').addEventListener('click',e=>{if(e.target.id==='ov')closeEdit();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeEdit();});
+$('f_file').addEventListener('change',async e=>{
+  const f=e.target.files[0];if(!f)return;
+  const im=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=URL.createObjectURL(f);});
+  const m=900,s=Math.min(1,m/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);
+  const x=c.getContext('2d');x.fillStyle='#F2E9DA';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);
+  newImg=c.toDataURL('image/jpeg',.86);$('f_th').innerHTML=`<img src="${newImg}" alt="">`;
+});
+$('ef').addEventListener('submit',async e=>{
+  e.preventDefault();const b=$('sv');b.disabled=true;b.textContent='جاري الحفظ...';
+  try{
+    let price=$('f_price').value.trim();
+    if(price&&!/^[0-9]+( ?- ?[0-9]+)?$/.test(price))throw new Error('اكتب السعر أرقام بس، مثل 18 أو 10 - 12');
+    price=price.replace(/ ?- ?/,' - ');
+    let img;
+    if(newImg){
+      const r=await fetch(SB+'/functions/v1/menu-upload',{method:'POST',headers:H,body:JSON.stringify({pin:PIN,data:newImg})});
+      const j=await r.json().catch(()=>({}));if(!r.ok||!j.url)throw new Error(j.error||'ما قدرت أرفع الصورة');img=j.url;
+    }
+    const p={section_id:$('f_sec').value,name:$('f_name').value.trim(),price,note:$('f_note').value.trim(),is_new:$('f_new').checked,hidden:$('f_hid').checked};
+    if(img)p.img=img;if(edit)p.id=edit.id;
+    await rpc('menu_save_item',{p_pin:PIN,p_item:p});
+    if(edit&&edit.section_id!==p.section_id)cur=p.section_id;
+    closeEdit();toast('تم الحفظ ✓');await load();
+  }catch(err){toast(err.message);}
+  b.disabled=false;b.textContent='حفظ';
+});
+let delArm=0;
+$('del').addEventListener('click',async()=>{
+  if(Date.now()-delArm>3000){delArm=Date.now();$('del').textContent='اضغط مرة ثانية للتأكيد';setTimeout(()=>$('del').textContent='حذف المنتج',3000);return;}
+  try{await rpc('menu_delete_item',{p_pin:PIN,p_id:edit.id});closeEdit();toast('انحذف');await load();}catch(err){toast(err.message);}
+});
+$('cp').addEventListener('click',async()=>{
+  const v=$('np').value.trim();if(v.length<4)return toast('الرقم لازم 4 أرقام أو أكثر');
+  try{await rpc('menu_change_pin',{p_pin:PIN,p_new:v});PIN=v;store.set(v);$('np').value='';toast('تغير الرقم السري ✓');}catch(err){toast(err.message);}
+});
+}
+</script>
+</body>
+</html>
