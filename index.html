@@ -70,7 +70,7 @@ function itemHTML(i){
   const ex=i.extra_imgs||[];
   if(ex.length) t+=ex.map(x=>imgTag(x)).join('');
   else if(i.note && !(samePrice && i.note==='4 أشخاص')) t+=`<div class="nt">${esc(i.note)}</div>`;
-  return `<div class="item"><div class="txt">${t}</div>${i.img?`<div class="pic"><img loading="lazy" src="${esc(i.img)}" alt="${esc(i.name)}"></div>`:''}</div>`;
+  return `<div class="item"><div class="txt">${t}</div>${i.img?`<div class="pic"><img ${i._eager?'fetchpriority="high"':'loading="lazy"'} decoding="async" src="${esc(i.img)}" alt="${esc(i.name)}"></div>`:''}</div>`;
 }
 if('scrollRestoration' in history) history.scrollRestoration='manual';
 if(location.hash) history.replaceState(null,'',location.pathname);
@@ -86,8 +86,10 @@ const nav=document.getElementById('nav'),main=document.getElementById('menu');
 let obs;
 function render(secs){
   nav.innerHTML='';main.innerHTML='';
+  let eager=6;
   order(secs).forEach(s=>{
     const items=s.items.filter(i=>!i.hidden);if(!items.length)return;
+    items.forEach(i=>{i._eager=eager-->0;});
     nav.insertAdjacentHTML('beforeend',`<a href="#${esc(s.id)}" data-id="${esc(s.id)}">${esc(s.title)}</a>`);
     const ttl=(s.title_imgs&&s.title_imgs.length)?s.title_imgs.map(x=>imgTag(x,s.title)).join(''):`<div class="nm" style="font-size:26px;font-weight:700">${esc(s.title)}</div>`;
     main.insertAdjacentHTML('beforeend',`<section id="${esc(s.id)}"><div class="ttl">${ttl}</div>${items.map(itemHTML).join('')}</section>`);
@@ -108,6 +110,8 @@ Promise.all([
 ]).then(([secs,items])=>{
   if(!secs.length)return;
   secs.forEach(s=>s.items=items.filter(i=>i.section_id===s.id));
+  const sig=x=>JSON.stringify(x.map(s=>[s.id,s.title,s.items.map(i=>[i.name,i.price,i.note,i.img,!!i.hidden,!!i.is_new])]).sort());
+  if(sig(secs)===sig(SNAP))return;
   const y=scrollY;render(secs);window.scrollTo(0,y);
 }).catch(()=>{});
 }
