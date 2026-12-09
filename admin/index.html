@@ -97,7 +97,7 @@ label{display:block;font-size:14px;color:var(--soft);margin:12px 0 4px}
   <form id="ef">
     <label for="f_name">اسم المنتج</label><input id="f_name" required>
     <p class="hint" id="h_name"></p>
-    <label for="f_price">السعر (ريال)</label><input id="f_price" inputmode="decimal" placeholder="مثال: 18 أو 10 - 12">
+    <label for="f_price">السعر (ريال)</label><input id="f_price" dir="ltr" style="text-align:right" inputmode="decimal" placeholder="مثال: 18 أو 10 - 12">
     <label for="f_note">ملاحظة تحت السعر (اختياري)</label><input id="f_note" placeholder="مثال: 402 cal أو 4 أشخاص">
     <label for="f_sec">القسم</label><select id="f_sec"></select>
     <label>الصورة</label>
@@ -140,7 +140,7 @@ function render(){
       <div class="th">${i.img?`<img src="${esc(src(i.img))}" alt="">`:''}</div>
       <button class="mid" data-ed="${i.id}" style="text-align:right"><div class="nm">${esc(i.name)}</div>
         <div class="meta">${i.is_new?'<span class="tag">جديد</span>':''}${i.hidden?'<span class="tag h">مخفي</span>':''}${i.note?esc(i.note):''}<span>تعديل ←</span></div></button>
-      <input class="pricebox" data-pr="${i.id}" value="${esc(i.price)}" inputmode="decimal" aria-label="سعر ${esc(i.name)}">
+      <input class="pricebox" dir="ltr" data-pr="${i.id}" value="${esc(i.price)}" inputmode="decimal" aria-label="سعر ${esc(i.name)}">
     </div>`).join(''):'<div class="empty">ما فيه منتجات في هذا القسم</div>')+
     `<button class="add" id="addb">+ إضافة منتج في ${esc((secs.find(s=>s.id===cur)||{}).title||'')}</button>`;
 }
